@@ -1,0 +1,107 @@
+
+import java.util.Scanner;
+
+public class ControlStructure {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // 1. IF-ELSE
+        int num = 10;
+
+        if (num % 2 == 0)
+            System.out.println("Even Number");
+        else
+            System.out.println("Odd Number");
+
+        // 2. IF-ELSE-IF LADDER
+        int marks = 85;
+
+        if (marks >= 90)
+            System.out.println("Grade A");
+        else if (marks >= 75)
+            System.out.println("Grade B");
+        else if (marks >= 60)
+            System.out.println("Grade C");
+        else
+            System.out.println("Fail");
+
+        // 3. NESTED IF
+        int age = 20;
+
+        if (age >= 18) {
+            if (age >= 21)
+                System.out.println("Adult: 21 or above");
+            else
+                System.out.println("Adult: Below 21");
+        }
+
+        // 4. SWITCH CASE
+        int day = 3;
+
+        switch (day) {
+            case 1: System.out.println("Monday"); break;
+            case 2: System.out.println("Tuesday"); break;
+            case 3: System.out.println("Wednesday"); break;
+            case 4: System.out.println("Thursday"); break;
+            case 5: System.out.println("Friday"); break;
+            case 6: System.out.println("Saturday"); break;
+            case 7: System.out.println("Sunday"); break;
+            default: System.out.println("Invalid Day");
+        }
+
+        // 5. FOR LOOP
+        System.out.println("For Loop:");
+        for (int i = 1; i <= 5; i++)
+            System.out.println(i);
+
+        // 6. WHILE LOOP
+        System.out.println("While Loop:");
+        int i = 1;
+        while (i <= 5) {
+            System.out.println(i);
+            i++;
+        }
+
+        // 7. DO-WHILE LOOP
+        System.out.println("Do-While Loop:");
+        int j = 1;
+        do {
+            System.out.println(j);
+            j++;
+        } while (j <= 5);
+
+        // 8. NESTED LOOP
+        System.out.println("Nested Loop:");
+        for (int a = 1; a <= 3; a++) {
+            for (int b = 1; b <= 3; b++)
+                System.out.print("* ");
+            System.out.println();
+        }
+
+        // 9. BREAK STATEMENT
+        System.out.println("Break:");
+        for (int k = 1; k <= 5; k++) {
+            if (k == 4)
+                break;
+            System.out.println(k);
+        }
+
+        // 10. CONTINUE STATEMENT
+        System.out.println("Continue:");
+        for (int k = 1; k <= 5; k++) {
+            if (k == 3)
+                continue;
+            System.out.println(k);
+        }
+
+        // 11. RETURN STATEMENT
+        System.out.println("Addition = " + add(10, 20));
+
+        sc.close();
+    }
+
+    static int add(int a, int b) {
+        return a + b;
+    }
+}
