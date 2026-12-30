@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Car Showroom</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #222;
+}
+
+header {
+    background: #111827;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+nav {
+    background: #1f2937;
+    padding: 15px;
+    text-align: center;
+}
+
+nav button {
+    padding: 10px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background: #374151;
+    color: white;
+    cursor: pointer;
+}
+
+nav button:hover, nav button.active {
+    background: #e63946;
+}
+
+.search-area {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 25px;
+}
+
+.search-area input, .search-area select {
+    padding: 12px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.cart-bar {
+    text-align: center;
+    padding: 15px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #0002;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px #0003;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.details {
+    padding: 16px;
+}
+
+.tag {
+    background: #e63946;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.details h3 {
+    margin: 13px 0;
+}
+
+.details p {
+    margin: 8px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.price {
+    color: #e63946;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.colors {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.color {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #ddd;
+}
+
+.color.selected {
+    outline: 2px solid #333;
+    outline-offset: 2px;
+}
+
+.add-btn {
+    background: #111827;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #e63946;
+}
+
+.cart-section {
+    background: white;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+    flex-wrap: wrap;
+}
+
+.cart-item button {
+    padding: 6px 10px;
+    margin: 3px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.remove {
+    background: #e63946;
+    color: white;
+}
+
+.total {
+    font-size: 22px;
+    font-weight: bold;
+    color: #e63946;
+    margin-top: 20px;
+    text-align: right;
+}
+
+.clear-btn {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+footer {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media(max-width: 500px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .cart-section {
+        margin: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚗 PREMIUM CAR SHOWROOM</h1>
+    <p>Find Your Dream Car Today</p>
+</header>
+
+<nav>
+    <button class="active" onclick="filterCars('All',this)">All Cars</button>
+    <button onclick="filterCars('Mercedes',this)">Mercedes</button>
+    <button onclick="filterCars('BMW',this)">BMW</button>
+    <button onclick="filterCars('Audi',this)">Audi</button>
+    <button onclick="filterCars('Toyota',this)">Toyota</button>
+</nav>
+
+<div class="search-area">
+
+    <input type="text" id="search"
+           placeholder="Search your dream car..."
+           oninput="displayCars()">
+
+    <select id="sort" onchange="displayCars()">
+        <option value="default">Sort by Price</option>
+        <option value="low">Low to High</option>
+        <option value="high">High to Low</option>
+    </select>
+
+</div>
+
+<div class="cart-bar">
+    🛒 Shopping Cart: <span id="cartCount">0</span> Items
+</div>
+
+<div class="container" id="carContainer"></div>
+
+<section class="cart-section">
+
+    <h2>🛒 Your Shopping Cart</h2>
+
+    <div id="cartItems">
+        <p class="empty">Your cart is empty!</p>
+    </div>
+
+    <div class="total" id="total">
+        Total: ₹0
+    </div>
+
+    <button class="clear-btn" onclick="clearCart()">
+        Clear Cart
+    </button>
+
+</section>
+
+<footer>
+    <p>© 2027 Premium Car Showroom | All Rights Reserved</p>
+</footer>
+
+
+<script>
+
+// CAR ARRAY
+
+let cars = [
+
+{
+    id: 1,
+    name: "Mercedes Benz C300",
+    brand: "Mercedes",
+    price: 4500000,
+    mileage: "15 km/l",
+    fuel: "Petrol",
+    image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600"
+},
+
+{
+    id: 2,
+    name: "Mercedes Benz AMG",
+    brand: "Mercedes",
+    price: 8500000,
+    mileage: "12 km/l",
+    fuel: "Petrol",
+    image: "https://images.unsplash.com/photo-1618843479618-39c7d4f2f5c4?w=600"
+},
+
+{
+    id: 3,
+    name: "BMW 3 Series",
+    brand: "BMW",
+    price: 6200000,
+    mileage: "16 km/l",
+    fuel: "Diesel",
+    image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600"
+},
+
+{
+    id: 4,
+    name: "BMW M4",
+    brand: "BMW",
+    price: 9500000,
+    mileage: "10 km/l",
+    fuel: "Petrol",
+    image: "https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=600"
+},
+
+{
+    id: 5,
+    name: "Audi A6",
+    brand: "Audi",
+    price: 6800000,
+    mileage: "15 km/l",
+    fuel: "Petrol",
+    image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600"
+},
+
+{
+    id: 6,
+    name: "Audi R8",
+    brand: "Audi",
+    price: 21000000,
+    mileage: "8 km/l",
+    fuel: "Petrol",
+    image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=600"
+},
+
+{
+    id: 7,
+    name: "Toyota Fortuner",
+    brand: "Toyota",
+    price: 4500000,
+    mileage: "12 km/l",
+    fuel: "Diesel",
+    image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600"
+},
+
+{
+    id: 8,
+    name: "Toyota Supra",
+    brand: "Toyota",
+    price: 8500000,
+    mileage: "11 km/l",
+    fuel: "Petrol",
+    image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=600"
+}
+
+];
+
+
+// CART ARRAY
+
+let cart = [];
+
+let selectedColors = {};
+
+let currentBrand = "All";
+
+
+// DISPLAY CARS
+
+function displayCars() {
+
+    let container = document.getElementById("carContainer");
+
+    let search = document.getElementById("search").value.toLowerCase();
+
+    let sort = document.getElementById("sort").value;
+
+    let filteredCars = cars.filter(function(car) {
+
+        return (currentBrand === "All" || car.brand === currentBrand)
+        && car.name.toLowerCase().includes(search);
+
+    });
+
+    if (sort === "low") {
+        filteredCars.sort((a,b) => a.price - b.price);
+    }
+
+    if (sort === "high") {
+        filteredCars.sort((a,b) => b.price - a.price);
+    }
+
+    container.innerHTML = "";
+
+    if (filteredCars.length === 0) {
+
+        container.innerHTML =
+        "<p class='empty'>No cars found!</p>";
+
+        return;
+
+    }
+
+    filteredCars.forEach(function(car) {
+
+        if (!selectedColors[car.id]) {
+            selectedColors[car.id] = "Black";
+        }
+
+        let card = document.createElement("div");
+
+        card.className = "card";
+
+        card.innerHTML = `
+
+            <img src="${car.image}" alt="${car.name}"
+                 onerror="this.style.display='none'">
+
+            <div class="details">
+
+                <span class="tag">${car.brand}</span>
+
+                <h3>${car.name}</h3>
+
+                <p>🚘 Mileage: ${car.mileage}</p>
+
+                <p>⛽ Fuel: ${car.fuel}</p>
+
+                <p>⭐ Safety: ⭐⭐⭐⭐⭐</p>
+
+                <p>Choose Colour:</p>
+
+                <div class="colors">
+
+                    <span class="color selected"
+                    style="background:black"
+                    onclick="selectColor(${car.id},'Black',this)"></span>
+
+                    <span class="color"
+                    style="background:red"
+                    onclick="selectColor(${car.id},'Red',this)"></span>
+
+                    <span class="color"
+                    style="background:white"
+                    onclick="selectColor(${car.id},'White',this)"></span>
+
+                    <span class="color"
+                    style="background:blue"
+                    onclick="selectColor(${car.id},'Blue',this)"></span>
+
+                </div>
+
+                <p>Selected: <b id="color-${car.id}">
+                ${selectedColors[car.id]}</b></p>
+
+                <div class="price">
+                    ₹${car.price.toLocaleString("en-IN")}
+                </div>
+
+                <button class="add-btn"
+                onclick="addToCart(${car.id})">
+                🛒 Add to Cart
+                </button>
+
+            </div>
+
+        `;
+
+        // Set selected colour indicator
+        card.querySelectorAll(".color").forEach(function(dot) {
+
+            let color = dot.getAttribute("onclick").match(/'([^']+)'/)[1];
+
+            dot.classList.toggle(
+                "selected",
+                color === selectedColors[car.id]
+            );
+
+        });
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+// SELECT COLOUR
+
+function selectColor(id, color, element) {
+
+    selectedColors[id] = color;
+
+    document.getElementById("color-" + id).innerText = color;
+
+    let colors = element.parentElement.querySelectorAll(".color");
+
+    colors.forEach(dot => dot.classList.remove("selected"));
+
+    element.classList.add("selected");
+
+}
+
+
+// FILTER CARS
+
+function filterCars(brand, button) {
+
+    currentBrand = brand;
+
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    displayCars();
+
+}
+
+
+// ADD TO CART
+
+function addToCart(id) {
+
+    let car = cars.find(item => item.id === id);
+
+    let existing = cart.find(item =>
+        item.id === id &&
+        item.color === selectedColors[id]
+    );
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+            id: car.id,
+            name: car.name,
+            price: car.price,
+            color: selectedColors[id],
+            quantity: 1
+        });
+
+    }
+
+    updateCart();
+
+}
+
+
+// UPDATE CART
+
+function updateCart() {
+
+    let cartItems = document.getElementById("cartItems");
+
+    cartItems.innerHTML = "";
+
+    let count = 0;
+
+    let total = 0;
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML =
+        "<p class='empty'>Your cart is empty!</p>";
+
+    }
+
+    cart.forEach(function(item,index) {
+
+        count += item.quantity;
+
+        total += item.price * item.quantity;
+
+        let div = document.createElement("div");
+
+        div.className = "cart-item";
+
+        div.innerHTML = `
+
+            <div>
+                <b>${item.name}</b>
+                <p>Colour: ${item.color}</p>
+                <p>Price: ₹${item.price.toLocaleString("en-IN")}</p>
+            </div>
+
+            <div>
+
+                <button onclick="changeQuantity(${index},-1)">−</button>
+
+                ${item.quantity}
+
+                <button onclick="changeQuantity(${index},1)">+</button>
+
+                <button class="remove"
+                onclick="removeItem(${index})">
+                Remove
+                </button>
+
+            </div>
+
+        `;
+
+        cartItems.appendChild(div);
+
+    });
+
+    document.getElementById("cartCount").innerText = count;
+
+    document.getElementById("total").innerText =
+        "Total: ₹" + total.toLocaleString("en-IN");
+
+}
+
+
+// CHANGE QUANTITY
+
+function changeQuantity(index, amount) {
+
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+
+        cart.splice(index,1);
+
+    }
+
+    updateCart();
+
+}
+
+
+// REMOVE ITEM
+
+function removeItem(index) {
+
+    cart.splice(index,1);
+
+    updateCart();
+
+}
+
+
+// CLEAR CART
+
+function clearCart() {
+
+    cart = [];
+
+    updateCart();
+
+}
+
+
+// INITIAL DISPLAY
+
+displayCars();
+
+</script>
+
+</body>
+</html>
