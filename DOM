@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript DOM Practice</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f5fa;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .task {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0002;
+        }
+
+        button {
+            background: #2455a4;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #12346e;
+        }
+
+        .box {
+            display: inline-block;
+            background: lightblue;
+            padding: 20px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .card {
+            display: inline-block;
+            background: #e6efff;
+            padding: 15px;
+            margin: 5px;
+            border-radius: 8px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #2455a4;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>JavaScript DOM Practical Tasks</h1>
+
+<!-- TASK 1 -->
+
+<div class="task">
+
+<h2>Task 1: Change Heading Text</h2>
+
+<h3 id="heading">Welcome Student</h3>
+
+<button onclick="changeHeading()">
+Change Heading
+</button>
+
+</div>
+
+
+<!-- TASK 2 -->
+
+<div class="task">
+
+<h2>Task 2: Change Color of All Paragraphs</h2>
+
+<p class="info">This is paragraph one.</p>
+<p class="info">This is paragraph two.</p>
+<p class="info">This is paragraph three.</p>
+<p class="info">This is paragraph four.</p>
+<p class="info">This is paragraph five.</p>
+
+<button onclick="highlightParagraphs()">
+Highlight Paragraphs
+</button>
+
+</div>
+
+
+<!-- TASK 3 -->
+
+<div class="task">
+
+<h2>Task 3: Update All List Items</h2>
+
+<ul id="languages">
+    <li>Java</li>
+    <li>Python</li>
+    <li>JavaScript</li>
+    <li>C++</li>
+    <li>PHP</li>
+</ul>
+
+<button onclick="updateLanguages()">
+Update Languages
+</button>
+
+</div>
+
+
+<!-- TASK 4 -->
+
+<div class="task">
+
+<h2>Task 4: Change First Matching Element</h2>
+
+<p class="message">First message</p>
+<p class="message">Second message</p>
+<p class="message">Third message</p>
+
+<button onclick="showMessage()">
+Show Message
+</button>
+
+</div>
+
+
+<!-- TASK 5 -->
+
+<div class="task">
+
+<h2>Task 5: Select and Update Multiple Elements</h2>
+
+<div class="card">HTML</div>
+<div class="card">CSS</div>
+<div class="card">JavaScript</div>
+<div class="card">Java</div>
+<div class="card">Python</div>
+<div class="card">MySQL</div>
+
+<br>
+
+<button onclick="updateCards()">
+Update All Cards
+</button>
+
+</div>
+
+
+<!-- TASK 6 -->
+
+<div class="task">
+
+<h2>Task 6: Display Student Details</h2>
+
+<button onclick="showStudent()">
+Show Student Details
+</button>
+
+<div id="studentDetails"></div>
+
+</div>
+
+
+<!-- TASK 7 -->
+
+<div class="task">
+
+<h2>Task 7: Display Products</h2>
+
+<button onclick="loadProducts()">
+Load Products
+</button>
+
+<div id="productContainer"></div>
+
+</div>
+
+
+<!-- TASK 8 -->
+
+<div class="task">
+
+<h2>Task 8: Count Elements by Class</h2>
+
+<div class="box">Box 1</div>
+<div class="box">Box 2</div>
+<div class="box">Box 3</div>
+<div class="box">Box 4</div>
+<div class="box">Box 5</div>
+
+<br>
+
+<button onclick="countBoxes()">
+Count Boxes
+</button>
+
+<p id="result"></p>
+
+<button onclick="changeBoxColor()">
+Change Box Color
+</button>
+
+</div>
+
+
+<!-- TASK 9 -->
+
+<div class="task">
+
+<h2>Task 9: Create a Dynamic Task List</h2>
+
+<input type="text" id="taskInput"
+placeholder="Enter your task">
+
+<button onclick="addTask()">
+Add Task
+</button>
+
+<ul id="taskList"></ul>
+
+</div>
+
+
+<!-- TASK 10 -->
+
+<div class="task">
+
+<h2>Task 10: Student Result Dashboard</h2>
+
+<div id="resultContainer">
+
+<h3 class="resultHeading">Student Results</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Student Name</th>
+<th>Marks</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td class="studentName">Rahul</td>
+<td class="marks">85</td>
+</tr>
+
+<tr>
+<td class="studentName">Priya</td>
+<td class="marks">92</td>
+</tr>
+
+<tr>
+<td class="studentName">Amit</td>
+<td class="marks">78</td>
+</tr>
+
+<tr>
+<td class="studentName">Sneha</td>
+<td class="marks">88</td>
+</tr>
+
+<tr>
+<td class="studentName">Rohan</td>
+<td class="marks">95</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<button onclick="showResults()">
+Show Results
+</button>
+
+<div id="summary"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+// TASK 1: Change Heading Text
+
+function changeHeading() {
+
+    let heading = document.getElementById("heading");
+
+    heading.textContent = "Welcome to JavaScript DOM";
+
+}
+
+
+// TASK 2: Change Color of All Paragraphs
+
+function highlightParagraphs() {
+
+    let paragraphs =
+        document.getElementsByClassName("info");
+
+    for (let i = 0; i < paragraphs.length; i++) {
+
+        paragraphs[i].style.color = "blue";
+
+        paragraphs[i].style.backgroundColor = "lightyellow";
+
+    }
+
+}
+
+
+// TASK 3: Update All List Items
+
+function updateLanguages() {
+
+    let items =
+        document.getElementsByTagName("li");
+
+    // Select only the first five list items
+    // belonging to the programming language list.
+
+    let languages =
+        document.getElementById("languages")
+        .getElementsByTagName("li");
+
+    for (let i = 0; i < languages.length; i++) {
+
+        languages[i].textContent = "Language Updated";
+
+    }
+
+}
+
+
+// TASK 4: Change First Matching Element
+
+function showMessage() {
+
+    let message =
+        document.querySelector(".message");
+
+    message.textContent = "This is the first message";
+
+}
+
+
+// TASK 5: Update Multiple Elements
+
+function updateCards() {
+
+    let cards =
+        document.querySelectorAll(".card");
+
+    cards.forEach(function(card) {
+
+        card.textContent = "JavaScript DOM Card";
+
+    });
+
+}
+
+
+// TASK 6: Display Student Details
+
+function showStudent() {
+
+    document.getElementById("studentDetails").innerHTML = `
+
+        <h3>Student Details</h3>
+
+        <p><b>Name:</b> Rahul Sharma</p>
+
+        <p><b>Course:</b> MERN Stack</p>
+
+        <p><b>Duration:</b> 6 Months</p>
+
+    `;
+
+}
+
+
+// TASK 7: Display Products
+
+function loadProducts() {
+
+    document.getElementById("productContainer").innerHTML = `
+
+        <h3>Product List</h3>
+
+        <div class="card">
+            <h3>Keyboard</h3>
+            <p>Price: ₹799</p>
+            <button onclick="buyProduct('Keyboard')">
+                Buy Now
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Mouse</h3>
+            <p>Price: ₹399</p>
+            <button onclick="buyProduct('Mouse')">
+                Buy Now
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Monitor</h3>
+            <p>Price: ₹8,999</p>
+            <button onclick="buyProduct('Monitor')">
+                Buy Now
+            </button>
+        </div>
+
+    `;
+
+}
+
+function buyProduct(productName) {
+
+    alert("You selected " + productName);
+
+}
+
+
+// TASK 8: Count Elements by Class
+
+function countBoxes() {
+
+    let boxes =
+        document.getElementsByClassName("box");
+
+    let total = boxes.length;
+
+    document.getElementById("result").textContent =
+        "Total boxes: " + total;
+
+}
+
+function changeBoxColor() {
+
+    let boxes =
+        document.getElementsByClassName("box");
+
+    for (let i = 0; i < boxes.length; i++) {
+
+        boxes[i].style.backgroundColor = "orange";
+
+    }
+
+}
+
+
+// TASK 9: Create Dynamic Task List
+
+function addTask() {
+
+    let input =
+        document.getElementById("taskInput");
+
+    let task = input.value.trim();
+
+    if (task === "") {
+
+        alert("Please enter a task!");
+
+        return;
+
+    }
+
+    let list =
+        document.getElementById("taskList");
+
+    let li = document.createElement("li");
+
+    li.textContent = task;
+
+    list.appendChild(li);
+
+    input.value = "";
+
+}
+
+
+// TASK 10: Student Result Dashboard
+
+function showResults() {
+
+    let container =
+        document.getElementById("resultContainer");
+
+    let names =
+        container.getElementsByClassName("studentName");
+
+    let rows =
+        container.getElementsByTagName("tr");
+
+    let heading =
+        container.querySelector(".resultHeading");
+
+    let marks =
+        container.querySelectorAll(".marks");
+
+    let total = 0;
+
+    let highest = 0;
+
+    for (let i = 0; i < marks.length; i++) {
+
+        let mark = Number(marks[i].textContent);
+
+        total = total + mark;
+
+        if (mark > highest) {
+
+            highest = mark;
+
+        }
+
+    }
+
+    let average = total / marks.length;
+
+    heading.textContent = "Student Result Dashboard";
+
+    document.getElementById("summary").innerHTML = `
+
+        <h3>Result Summary</h3>
+
+        <p>Total Students: ${names.length}</p>
+
+        <p>Average Marks: ${average.toFixed(2)}</p>
+
+        <p>Highest Marks: ${highest}</p>
+
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
