@@ -1,0 +1,290 @@
+
+import java.io.*;
+import java.util.*;
+
+public class EmployeeManagement {
+
+    static Scanner sc = new Scanner(System.in);
+    static String FILE = "employees.txt";
+
+    // ADD EMPLOYEE
+    static void addEmployee() {
+
+        try {
+            System.out.print("Enter Employee ID: ");
+            int id = Integer.parseInt(sc.nextLine());
+
+            if (searchEmployee(id) != null) {
+                System.out.println("Employee ID already exists!");
+                return;
+            }
+
+            System.out.print("Enter Name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter Department: ");
+            String dept = sc.nextLine();
+
+            System.out.print("Enter Salary: ");
+            double salary = Double.parseDouble(sc.nextLine());
+
+            if (id <= 0 || name.isBlank() || dept.isBlank()
+                    || salary < 0 || name.contains("|")
+                    || dept.contains("|")) {
+                System.out.println("Invalid employee details!");
+                return;
+            }
+
+            FileWriter fw = new FileWriter(FILE, true);
+
+            fw.write(id + "|" + name + "|" + dept + "|" + salary + "\n");
+
+            fw.close();
+
+            System.out.println("Employee Added Successfully!");
+
+        } catch (Exception e) {
+            System.out.println("Invalid Input!");
+        }
+    }
+
+    // VIEW EMPLOYEES
+    static void viewEmployees() {
+
+        try (BufferedReader br = new BufferedReader(new FileReader(FILE))) {
+
+            String line;
+            boolean found = false;
+
+            System.out.println("\n--- Employee Records ---");
+
+            while ((line = br.readLine()) != null) {
+
+                String[] data = line.split("\\|", -1);
+
+                if (data.length == 4) {
+                    System.out.println(
+                        "ID: " + data[0] +
+                        " | Name: " + data[1] +
+                        " | Department: " + data[2] +
+                        " | Salary: " + data[3]
+                    );
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                System.out.println("No Employees Found!");
+            }
+
+        } catch (IOException e) {
+            System.out.println("No Employee Records Available!");
+        }
+    }
+
+    // SEARCH EMPLOYEE
+    static String searchEmployee(int id) {
+
+        try (BufferedReader br = new BufferedReader(new FileReader(FILE))) {
+
+            String line;
+
+            while ((line = br.readLine()) != null) {
+
+                String[] data = line.split("\\|", -1);
+
+                if (data.length == 4 && Integer.parseInt(data[0]) == id) {
+                    return line;
+                }
+            }
+
+        } catch (IOException e) {
+            return null;
+        }
+
+        return null;
+    }
+
+    static void search() {
+
+        System.out.print("Enter Employee ID: ");
+
+        try {
+            int id = Integer.parseInt(sc.nextLine());
+
+            String result = searchEmployee(id);
+
+            if (result != null) {
+                System.out.println("Employee Found: " + result);
+            } else {
+                System.out.println("Employee Not Found!");
+            }
+
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid ID!");
+        }
+    }
+
+    // UPDATE EMPLOYEE
+    static void updateEmployee() {
+
+        try {
+            System.out.print("Enter Employee ID: ");
+            int id = Integer.parseInt(sc.nextLine());
+
+            if (searchEmployee(id) == null) {
+                System.out.println("Employee Not Found!");
+                return;
+            }
+
+            System.out.print("Enter New Name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter New Department: ");
+            String dept = sc.nextLine();
+
+            System.out.print("Enter New Salary: ");
+            double salary = Double.parseDouble(sc.nextLine());
+
+            if (name.isBlank() || dept.isBlank()
+                    || salary < 0 || name.contains("|")
+                    || dept.contains("|")) {
+                System.out.println("Invalid Details!");
+                return;
+            }
+
+            File temp = new File("temp.txt");
+
+            try (BufferedReader br = new BufferedReader(new FileReader(FILE));
+                 BufferedWriter bw = new BufferedWriter(new FileWriter(temp))) {
+
+                String line;
+
+                while ((line = br.readLine()) != null) {
+
+                    String[] data = line.split("\\|", -1);
+
+                    if (data.length == 4 && Integer.parseInt(data[0]) == id) {
+                        line = id + "|" + name + "|" + dept + "|" + salary;
+                    }
+
+                    bw.write(line);
+                    bw.newLine();
+                }
+            }
+
+            replaceFile(temp);
+            System.out.println("Employee Updated Successfully!");
+
+        } catch (Exception e) {
+            System.out.println("Update Failed!");
+        }
+    }
+
+    // DELETE EMPLOYEE
+    static void deleteEmployee() {
+
+        try {
+            System.out.print("Enter Employee ID: ");
+            int id = Integer.parseInt(sc.nextLine());
+
+            if (searchEmployee(id) == null) {
+                System.out.println("Employee Not Found!");
+                return;
+            }
+
+            File temp = new File("temp.txt");
+
+            try (BufferedReader br = new BufferedReader(new FileReader(FILE));
+                 BufferedWriter bw = new BufferedWriter(new FileWriter(temp))) {
+
+                String line;
+
+                while ((line = br.readLine()) != null) {
+
+                    String[] data = line.split("\\|", -1);
+
+                    if (data.length == 4 && Integer.parseInt(data[0]) == id) {
+                        continue;
+                    }
+
+                    bw.write(line);
+                    bw.newLine();
+                }
+            }
+
+            replaceFile(temp);
+            System.out.println("Employee Deleted Successfully!");
+
+        } catch (Exception e) {
+            System.out.println("Delete Failed!");
+        }
+    }
+
+    // REPLACE ORIGINAL FILE
+    static void replaceFile(File temp) throws IOException {
+
+        java.nio.file.Files.move(
+            temp.toPath(),
+            new File(FILE).toPath(),
+            java.nio.file.StandardCopyOption.REPLACE_EXISTING
+        );
+    }
+
+    // MAIN METHOD
+    public static void main(String[] args) {
+
+        while (true) {
+
+            System.out.println("\n===== EMPLOYEE MANAGEMENT SYSTEM =====");
+            System.out.println("1. Add Employee");
+            System.out.println("2. View Employees");
+            System.out.println("3. Search Employee");
+            System.out.println("4. Update Employee");
+            System.out.println("5. Delete Employee");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter Your Choice: ");
+
+            try {
+
+                int choice = Integer.parseInt(sc.nextLine());
+
+                switch (choice) {
+
+                    case 1:
+                        addEmployee();
+                        break;
+
+                    case 2:
+                        viewEmployees();
+                        break;
+
+                    case 3:
+                        search();
+                        break;
+
+                    case 4:
+                        updateEmployee();
+                        break;
+
+                    case 5:
+                        deleteEmployee();
+                        break;
+
+                    case 6:
+                        System.out.println("Thank You!");
+                        sc.close();
+                        return;
+
+                    default:
+                        System.out.println("Invalid Choice!");
+
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Please Enter a Valid Number!");
+            }
+        }
+    }
+}
