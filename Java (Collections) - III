@@ -1,0 +1,124 @@
+
+import java.util.*;
+
+public class CollectionsDemo {
+    public static void main(String[] args) {
+
+        // 1. ARRAYLIST - Allows duplicates and maintains insertion order
+        ArrayList<String> names = new ArrayList<>();
+        names.add("Gauri");
+        names.add("Rahul");
+        names.add("Amit");
+        names.add("Gauri");
+
+        System.out.println("ArrayList: " + names);
+        names.remove("Rahul");
+        System.out.println("After Remove: " + names);
+        System.out.println("First Element: " + names.get(0));
+
+        // 2. LINKEDLIST
+        LinkedList<Integer> numbers = new LinkedList<>();
+        numbers.add(10);
+        numbers.add(20);
+        numbers.add(30);
+        numbers.addFirst(5);
+        numbers.addLast(40);
+
+        System.out.println("\nLinkedList: " + numbers);
+        numbers.removeFirst();
+        System.out.println("After Remove: " + numbers);
+
+        // 3. HASHSET - No duplicates, no guaranteed order
+        HashSet<String> cities = new HashSet<>();
+        cities.add("Pune");
+        cities.add("Mumbai");
+        cities.add("Nashik");
+        cities.add("Pune");
+
+        System.out.println("\nHashSet: " + cities);
+
+        // 4. TREESET - Sorted order, no duplicates
+        TreeSet<Integer> set = new TreeSet<>();
+        set.add(50);
+        set.add(10);
+        set.add(30);
+        set.add(20);
+        set.add(10);
+
+        System.out.println("\nTreeSet: " + set);
+
+        // 5. HASHMAP - Key-value pairs
+        HashMap<Integer, String> students = new HashMap<>();
+        students.put(1, "Gauri");
+        students.put(2, "Rahul");
+        students.put(3, "Amit");
+
+        System.out.println("\nHashMap: " + students);
+        System.out.println("Student: " + students.get(1));
+
+        students.remove(2);
+
+        for (Map.Entry<Integer, String> entry : students.entrySet()) {
+            System.out.println(entry.getKey() + " = " + entry.getValue());
+        }
+
+        // 6. TREEMAP - Sorted keys
+        TreeMap<Integer, String> map = new TreeMap<>();
+        map.put(3, "Java");
+        map.put(1, "Python");
+        map.put(2, "C++");
+
+        System.out.println("\nTreeMap: " + map);
+
+        // 7. QUEUE - FIFO (First In First Out)
+        Queue<String> queue = new LinkedList<>();
+        queue.add("A");
+        queue.add("B");
+        queue.add("C");
+
+        System.out.println("\nQueue: " + queue);
+        System.out.println("Removed: " + queue.poll());
+        System.out.println("Front: " + queue.peek());
+
+        // 8. STACK - LIFO (Last In First Out)
+        Stack<Integer> stack = new Stack<>();
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+
+        System.out.println("\nStack: " + stack);
+        System.out.println("Top: " + stack.peek());
+        System.out.println("Pop: " + stack.pop());
+
+        // 9. ITERATOR
+        System.out.println("\nIterator:");
+        Iterator<String> it = names.iterator();
+
+        while (it.hasNext()) {
+            System.out.println(it.next());
+        }
+
+        // 10. COLLECTIONS SORTING
+        ArrayList<Integer> marks = new ArrayList<>();
+        marks.add(80);
+        marks.add(45);
+        marks.add(90);
+        marks.add(60);
+
+        Collections.sort(marks);
+        System.out.println("\nAscending: " + marks);
+
+        Collections.sort(marks, Collections.reverseOrder());
+        System.out.println("Descending: " + marks);
+
+        // 11. FREQUENCY OF ELEMENTS
+        int[] arr = {1, 2, 2, 3, 3, 3, 4};
+        HashMap<Integer, Integer> frequency = new HashMap<>();
+
+        for (int value : arr) {
+            frequency.put(value, frequency.getOrDefault(value, 0) + 1);
+        }
+
+        System.out.println("\nFrequency: " + frequency);
+    }
+}
