@@ -1,0 +1,103 @@
+
+// 1. Find String Length
+
+let str = "JavaScript";
+console.log("Length:", str.length);
+
+
+// 2. Convert String to Uppercase
+
+let name = "gauri";
+console.log("Uppercase:", name.toUpperCase());
+
+
+// 3. Convert String to Lowercase
+
+let text = "HELLO WORLD";
+console.log("Lowercase:", text.toLowerCase());
+
+
+// 4. Reverse a String
+
+let word = "Hello";
+let reverse = word.split("").reverse().join("");
+console.log("Reverse:", reverse);
+
+
+// 5. Check Palindrome
+
+let str2 = "madam";
+let rev = str2.split("").reverse().join("");
+
+if (str2 === rev) {
+    console.log("Palindrome");
+} else {
+    console.log("Not Palindrome");
+}
+
+
+// 6. Count Vowels
+
+let str3 = "JavaScript";
+let count = 0;
+
+for (let i = 0; i < str3.length; i++) {
+
+    if ("aeiou".includes(str3[i].toLowerCase())) {
+        count++;
+    }
+
+}
+
+console.log("Vowels:", count);
+
+
+// 7. Count Words in a String
+
+let sentence = "I am learning JavaScript";
+
+let words = sentence.trim().split(/\s+/);
+
+console.log("Total Words:", words.length);
+
+
+// 8. Remove Spaces from String
+
+let str4 = "  Hello World  ";
+
+console.log("After Trim:", str4.trim());
+
+
+// 9. Find Character Frequency
+
+let str5 = "banana";
+let char = "a";
+let frequency = 0;
+
+for (let i = 0; i < str5.length; i++) {
+
+    if (str5[i] === char) {
+        frequency++;
+    }
+
+}
+
+console.log("Frequency:", frequency);
+
+
+// 10. Find Largest Word
+
+let sentence2 = "I am learning JavaScript programming";
+
+let arr = sentence2.split(" ");
+let largest = "";
+
+for (let word of arr) {
+
+    if (word.length > largest.length) {
+        largest = word;
+    }
+
+}
+
+console.log("Largest Word:", largest);
