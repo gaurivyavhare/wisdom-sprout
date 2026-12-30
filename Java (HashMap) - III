@@ -1,0 +1,86 @@
+
+import java.util.*;
+
+public class HashMapDemo {
+    public static void main(String[] args) {
+
+        // 1. Create HashMap
+        HashMap<Integer, String> students = new HashMap<>();
+
+        // 2. Add Elements
+        students.put(101, "Gauri");
+        students.put(102, "Rahul");
+        students.put(103, "Amit");
+        students.put(104, "Priya");
+
+        System.out.println("HashMap: " + students);
+
+        // 3. Access Element
+        System.out.println("Student 101: " + students.get(101));
+
+        // 4. Update Element
+        students.put(102, "Rohan");
+        System.out.println("After Update: " + students);
+
+        // 5. Remove Element
+        students.remove(104);
+        System.out.println("After Remove: " + students);
+
+        // 6. Check Key and Value
+        System.out.println("Contains Key 101: " + students.containsKey(101));
+        System.out.println("Contains Value Gauri: " + students.containsValue("Gauri"));
+
+        // 7. Size and Empty Check
+        System.out.println("Size: " + students.size());
+        System.out.println("Is Empty: " + students.isEmpty());
+
+        // 8. Traverse Using For Each
+        System.out.println("\nAll Students:");
+        for (Map.Entry<Integer, String> entry : students.entrySet()) {
+            System.out.println(entry.getKey() + " = " + entry.getValue());
+        }
+
+        // 9. Traverse Keys
+        System.out.println("\nKeys: " + students.keySet());
+
+        // 10. Traverse Values
+        System.out.println("Values: " + students.values());
+
+        // 11. getOrDefault()
+        System.out.println("Student 105: " +
+                students.getOrDefault(105, "Not Found"));
+
+        // 12. putIfAbsent()
+        students.putIfAbsent(105, "Sneha");
+        System.out.println("After putIfAbsent: " + students);
+
+        // 13. Frequency of Elements
+        int[] arr = {1, 2, 2, 3, 3, 3, 4, 4};
+
+        HashMap<Integer, Integer> frequency = new HashMap<>();
+
+        for (int num : arr) {
+            frequency.put(num,
+                    frequency.getOrDefault(num, 0) + 1);
+        }
+
+        System.out.println("\nFrequency: " + frequency);
+
+        // 14. Find Duplicate Elements
+        System.out.println("Duplicate Elements:");
+        for (Map.Entry<Integer, Integer> entry : frequency.entrySet()) {
+            if (entry.getValue() > 1) {
+                System.out.println(entry.getKey());
+            }
+        }
+
+        // 15. Sort HashMap by Keys
+        TreeMap<Integer, String> sortedMap = new TreeMap<>(students);
+        System.out.println("\nSorted by Keys: " + sortedMap);
+
+        // 16. Clear HashMap
+        HashMap<Integer, String> copy = new HashMap<>(students);
+        copy.clear();
+        System.out.println("After Clear: " + copy);
+    }
+}
