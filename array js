@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List Manager</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0003;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .input-box {
+            display: flex;
+            gap: 8px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            background: #667eea;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f1f1f1;
+            padding: 12px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 5px;
+        }
+
+        .delete {
+            background: #e74c3c;
+        }
+
+        .clear {
+            background: #333;
+            width: 100%;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📝 To-Do List</h1>
+
+    <div class="input-box">
+
+        <input type="text" id="taskInput"
+               placeholder="Enter your task">
+
+        <button onclick="addTask()">Add</button>
+
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <button class="clear" onclick="clearAll()">
+        Clear All
+    </button>
+
+</div>
+
+<script>
+
+    // Array to store tasks
+
+    let tasks = [];
+
+    // Add Task
+
+    function addTask() {
+
+        let input = document.getElementById("taskInput");
+
+        let task = input.value.trim();
+
+        if (task === "") {
+            alert("Please enter a task!");
+            return;
+        }
+
+        tasks.push(task);
+
+        input.value = "";
+
+        displayTasks();
+
+    }
+
+    // Display Tasks
+
+    function displayTasks() {
+
+        let list = document.getElementById("taskList");
+
+        list.innerHTML = "";
+
+        tasks.forEach(function(task, index) {
+
+            let li = document.createElement("li");
+
+            li.innerHTML = `
+                <span>${task}</span>
+
+                <button class="delete"
+                onclick="deleteTask(${index})">
+                Delete
+                </button>
+            `;
+
+            list.appendChild(li);
+
+        });
+
+    }
+
+    // Delete Task
+
+    function deleteTask(index) {
+
+        tasks.splice(index, 1);
+
+        displayTasks();
+
+    }
+
+    // Clear All Tasks
+
+    function clearAll() {
+
+        tasks = [];
+
+        displayTasks();
+
+    }
+
+</script>
+
+</body>
+</html>
