@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Fest Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #243b55;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #243b55;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #141e30;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: gray;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎉 COLLEGE FEST 2027</h1>
+
+        <p class="subtitle">
+            Register now and be a part of the celebration!
+        </p>
+
+        <form action="#" method="post">
+
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="Enter mobile number"
+                   pattern="[0-9]{10}" required>
+
+            <label>College Name</label>
+            <input type="text" placeholder="Enter college name" required>
+
+            <label>Department</label>
+            <select required>
+                <option value="">Select Department</option>
+                <option>Computer Engineering</option>
+                <option>Information Technology</option>
+                <option>Mechanical Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Electrical Engineering</option>
+                <option>Other</option>
+            </select>
+
+            <label>Year of Study</label>
+            <select required>
+                <option value="">Select Year</option>
+                <option>First Year</option>
+                <option>Second Year</option>
+                <option>Third Year</option>
+                <option>Final Year</option>
+            </select>
+
+            <label>Select Your Event</label>
+            <select required>
+                <option value="">Choose an Event</option>
+                <option>Dance Competition</option>
+                <option>Singing Competition</option>
+                <option>Technical Quiz</option>
+                <option>Code Challenge</option>
+                <option>Fashion Show</option>
+                <option>Photography</option>
+                <option>Drama Competition</option>
+            </select>
+
+            <label>Why do you want to participate?</label>
+            <textarea rows="4"
+                placeholder="Tell us something about yourself..."></textarea>
+
+            <button type="submit">Register Now 🚀</button>
+
+        </form>
+
+        <div class="footer">
+            © 2027 College Fest | All Rights Reserved
+        </div>
+
+    </div>
+
+</body>
+</html>
