@@ -1,0 +1,117 @@
+
+import java.util.Scanner;
+
+public class JavaBasic {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // 1. Hello World
+        System.out.println("Hello World");
+
+        // 2. Add Two Numbers
+        int a = 10, b = 20;
+        System.out.println("Addition = " + (a + b));
+
+        // 3. Even or Odd
+        int num = 7;
+        if (num % 2 == 0)
+            System.out.println(num + " is Even");
+        else
+            System.out.println(num + " is Odd");
+
+        // 4. Largest of Three Numbers
+        int x = 10, y = 25, z = 15;
+        if (x >= y && x >= z)
+            System.out.println("Largest = " + x);
+        else if (y >= x && y >= z)
+            System.out.println("Largest = " + y);
+        else
+            System.out.println("Largest = " + z);
+
+        // 5. Positive, Negative or Zero
+        int n = -5;
+        if (n > 0)
+            System.out.println("Positive");
+        else if (n < 0)
+            System.out.println("Negative");
+        else
+            System.out.println("Zero");
+
+        // 6. Multiplication Table
+        int table = 5;
+        for (int i = 1; i <= 10; i++)
+            System.out.println(table + " x " + i + " = " + (table * i));
+
+        // 7. Factorial
+        int factNum = 5;
+        int fact = 1;
+        for (int i = 1; i <= factNum; i++)
+            fact = fact * i;
+        System.out.println("Factorial = " + fact);
+
+        // 8. Reverse a Number
+        int reverseNum = 1234;
+        int reverse = 0;
+        while (reverseNum != 0) {
+            int digit = reverseNum % 10;
+            reverse = reverse * 10 + digit;
+            reverseNum = reverseNum / 10;
+        }
+        System.out.println("Reverse = " + reverse);
+
+        // 9. Palindrome Number
+        int palindromeNum = 121;
+        int original = palindromeNum;
+        int rev = 0;
+        while (palindromeNum != 0) {
+            int digit = palindromeNum % 10;
+            rev = rev * 10 + digit;
+            palindromeNum /= 10;
+        }
+        if (original == rev)
+            System.out.println("Palindrome Number");
+        else
+            System.out.println("Not a Palindrome");
+
+        // 10. Prime Number
+        int primeNum = 17;
+        boolean isPrime = true;
+        if (primeNum <= 1)
+            isPrime = false;
+        else {
+            for (int i = 2; i <= Math.sqrt(primeNum); i++) {
+                if (primeNum % i == 0) {
+                    isPrime = false;
+                    break;
+                }
+            }
+        }
+        if (isPrime)
+            System.out.println("Prime Number");
+        else
+            System.out.println("Not a Prime Number");
+
+        // 11. Fibonacci Series
+        int first = 0, second = 1;
+        System.out.print("Fibonacci: ");
+        for (int i = 1; i <= 10; i++) {
+            System.out.print(first + " ");
+            int next = first + second;
+            first = second;
+            second = next;
+        }
+        System.out.println();
+
+        // 12. Sum of Digits
+        int sumNum = 1234;
+        int sum = 0;
+        while (sumNum != 0) {
+            sum += sumNum % 10;
+            sumNum /= 10;
+        }
+        System.out.println("Sum of Digits = " + sum);
+
+        sc.close();
+    }
+}
